@@ -13,6 +13,9 @@
 | [일상용](prompts/everyday.md) | 대화에 드러난 관심사, 말투, 선택을 돌아봅니다. |
 | [업무용](prompts/work.md) | 일할 때 AI에게 무엇을 물었고 어떤 판단이나 행동이 달라졌는지 돌아봅니다. |
 
-프롬프트를 하나 복사해 평소 쓰는 AI에 붙여 넣으세요. AI가 볼 수 있는 대화와 기억으로 리캡이 만들어집니다.
+프롬프트를 복사해 평소 쓰는 AI에서 이미 대화를 나눈 채팅에 붙여 넣으세요. AI가 만든 답변을 [리캡 사이트](https://ai-conversation-recap.ganggangstone.workers.dev/)에 붙여 넣고 **내 리캡 보기**를 누르세요.
 
-전체 리캡은 본인이 열어 보는 결과입니다. 완성한 리캡에서 원하는 카드를 여러 장 골라 이미지로 저장하거나 공유할 수 있습니다. 비공개 링크에는 직접 고르고 확인한 카드만 담기며 주소를 받은 사람이 7일 동안 볼 수 있습니다. 전체 리캡을 로컬에서만 보고 싶다면 AI에 로컬에서만 만들어 달라고 요청할 수 있습니다.
+전체 리캡 링크를 만들면 주소를 받은 사람이 카드를 한 장씩 넘겨 볼 수 있습니다. 각 장은 이미지로 저장하거나 공유할 수 있습니다.
+
+- [코딩 에이전트용 스킬 ZIP](https://ai-conversation-recap.ganggangstone.workers.dev/work-impact-recap-skill.zip)
+- MCP 연결 주소는 `https://ai-conversation-recap.ganggangstone.workers.dev/mcp`입니다.
