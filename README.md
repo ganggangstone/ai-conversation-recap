@@ -6,6 +6,8 @@
 
 [사이트에서 리캡 미리보기](https://ai-conversation-recap.ganggangstone.workers.dev/#sample)
 
+[![2026 AI 대화 리캡 미리보기 GIF. 일상 대화의 변화와 감정 순위, 업무에서 성취감을 느낀 순간을 카드로 보여줍니다.](assets/recap-preview.gif)](https://ai-conversation-recap.ganggangstone.workers.dev/#sample)
+
 | 프롬프트 | 어떤 리캡을 만드나요? |
 | --- | --- |
 | [일상용](prompts/everyday.md) | 대화에 드러난 관심사, 말투, 선택을 돌아봅니다. |
