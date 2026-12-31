@@ -10,7 +10,7 @@
 - 예전 채팅의 원문을 직접 열 수 없거나 검색 결과가 비어도, 현재 채팅이나 이미 제공된 기억에 구체적 사례가 한 가지라도 있으면 그 자리에서 카드 1~3장을 완성한다. 기억만 있으면 짧게 ‘AI가 기억하는 내용으로 만들었어요’라고 알리고, 실제 발화처럼 인용하거나 순위, 횟수, 날짜를 추정하지 않는다. 순위와 ‘가장’은 비교 가능한 실제 기록이 있을 때만 쓴다.
 - 일상 리캡에는 일상 대화만 쓴다. 일상 사례가 한 건이면 한 장을 만든다. 업무 요청이 대부분이더라도 개발 작업의 말버릇을 일상 이야기로 옮기지 않는다. 업무 기록만 보인다면 이미 일상을 이야기한 채팅에서 실행할 수 있다고 한 문장으로 알린다.
 - 관련 기록과 기억을 모두 살폈는데 구체적 사례가 하나도 없을 때만, 전에 이야기를 나눈 채팅을 열어서 같은 프롬프트를 실행하면 그 대화로 바로 만들 수 있다고 한 문장으로 알린다. 주제를 다시 설명해 달라고 질문하거나 원문 붙여 넣기, 내보내기, 업로드를 요구하지 않는다. 없는 자료로 카드를 지어내지 않는다.
-- 첫 응답에서 아래 version 2 형식으로 만든 결과의 클릭 가능한 링크나 완성 HTML을 먼저 제공한다. 터미널에서 파일을 만들었다면 클릭 가능한 파일 링크를 주고, 열기 명령은 그 방식이 지원되지 않을 때만 덧붙인다. 필요한 기능이 없으면 아래 ‘완성된 리캡’의 대체 방법을 쓴다. 채팅에 적은 계획이나 카드 요약, 데이터가 없는 공용 주소만으로 끝내지 않는다.
+- 첫 응답에서 아래 version 2 형식으로 만든 결과의 클릭 가능한 링크나 완성 HTML을 먼저 제공한다. 가능하면 실제 카드가 표시되는 HTTPS 결과 링크를 우선한다. 파일 링크만 줄 수 있으면 파일 경로를 결과 보기 링크처럼 표시하지 않는다. 브라우저를 열 수 있는 환경에서는 완성된 HTML을 브라우저로 열어 카드가 보이는지 확인한다. 브라우저를 직접 열 수 없으면 공식 뷰어에 완성 HTML을 불러오는 주소와 파일을 함께 전달한다. 필요한 기능이 없으면 아래 ‘완성된 리캡’의 대체 방법을 쓴다. 채팅에 적은 계획이나 카드 요약, 데이터가 없는 공용 주소만으로 끝내지 않는다.
 - 사용자가 명시적으로 채팅만 요청하면 카드만 채팅으로 보여준다. HTML 파일을 요청하면 아래 오프라인 파일 지침을 따른다. 전체 리캡 파일을 서버로 보내지 않는다. 링크는 사용자가 결과 화면에서 직접 고른 카드만 담는다.
 
 ## 시작하기
@@ -29,7 +29,7 @@
 
 ## 넘겨볼 리캡 만들기
 
-- 리캡 디자인과 모션은 공식 오프라인 템플릿 offline-recap.html이 정한다. 내려받은 스킬의 같은 파일을 먼저 쓰고, 없으면 https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html 한 주소에서 템플릿을 받는다. 새 리캡 HTML이나 CSS, 모션 코드를 생성하지 않는다. 파일을 받을 도구가 있으면 공개 URL을 파일로 내려받는다. 예를 들어 터미널에서는 `curl -fsSL 'https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html?v=1.5.18' -o offline-recap.html`을 쓴다. 사이트 화면에서 실행하는 fetch 대신 파일 다운로드를 사용한다. 데이터를 채우기 전 파일의 SHA-256이 `c6221bfab90510b50f2572677ff5be8284880f7347dcc9dd61b2288c262f8877`인지 확인한다. 다르거나 확인할 수 없으면 파일을 실행하거나 고치지 말고, 로컬 JSON만 만든다.
+- 리캡 디자인과 모션은 공식 오프라인 템플릿 offline-recap.html이 정한다. 내려받은 스킬의 같은 파일을 먼저 쓰고, 없으면 https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html 한 주소에서 템플릿을 받는다. 새 리캡 HTML이나 CSS, 모션 코드를 생성하지 않는다. 파일을 받을 도구가 있으면 공개 URL을 파일로 내려받는다. 예를 들어 터미널에서는 `curl -fsSL 'https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html?v=1.5.19' -o offline-recap.html`을 쓴다. 사이트 화면에서 실행하는 fetch 대신 파일 다운로드를 사용한다. 데이터를 채우기 전 파일의 SHA-256이 `db0d92e5d6340e66fdee837e7958aef8cb3b0e3685016dee0b4b8d33cd79d2fb`인지 확인한다. 다르거나 확인할 수 없으면 파일을 실행하거나 고치지 말고, 로컬 JSON만 만든다.
 - 아래 형식 그대로 recap-data.json을 만든다. 파일 저장이 가능한 환경에서만 승인된 폴더 또는 첨부 영역에 저장한다. 최상위는 version(숫자 2), mode(everyday), cards(키로 카드를 구분하는 객체)다. 기간을 지정했다면 date_range에 start와 end를 YYYY-MM-DD로 넣는다. period(65자 이내)는 화면 표시가 필요할 때만 넣는다. theme은 필요할 때 넣는다.
 - cards에는 cover가 꼭 필요하다. shift, rank, moment, measure, closing은 충분한 기록이 있는 것만 넣는다. 빠진 카드는 그대로 건너뛴다. 순서와 제목 틀은 템플릿이 정한다. 배열, type, title, body, count, 순위 번호를 새로 붙이지 않는다. 내용이 부족해도 null, 빈 문자열, 예시 문구로 채우지 않는다.
   - cover: quote(실제로 한 말, 바깥 따옴표 없이) 또는 paraphrase(민감한 말을 바꿔 쓴 문장, 따옴표 없이) 중 하나만 넣는다. 118자 이내로 쓰고, observation(이 말에서 알게 된 점, 선택, 280자 이내)
@@ -87,7 +87,7 @@
 - 공개 카드 본문에도 JSON의 \n을 사용한다. HTML 태그나 화면에 표시되는 /n을 넣지 않는다.
 - 완성된 리캡은 다음 순서로 바로 열 수 있게 전달한다.
   1. 코드를 실행할 수 있으면 민감한 내용을 가린 카드로 [내 리캡 열기] 링크를 바로 만든다. 이 경우 데이터를 서버로 보내지 않으므로 별도의 확인을 받지 않는다. version 2 JSON을 실제 코드로 UTF-8 Base64URL로 인코딩하고 끝의 `=`를 뺀다. 예를 들어 Python에서는 `base64.urlsafe_b64encode(json_text.encode("utf-8")).decode("ascii").rstrip("=")`을 쓴다. 인코딩한 값을 `https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html#recap=` 뒤에 붙인다. 코드로 디코딩해서 원래 JSON과 같은지 확인한다. 인코딩 문자열은 모델이 직접 짐작해 쓰지 않는다. 길이는 8,000자 이내로 유지한다. 카드 내용은 링크를 가진 사람이 볼 수 있으므로 공유 링크처럼 안내하거나 공개하지 않는다. 외부 단축 링크를 쓰거나 카드 데이터를 POST하지 않는다.
-  2. 카드에 민감한 내용이 있어 본인용 링크에도 담기 어렵거나, 링크가 너무 길거나, 사용자가 오프라인 HTML을 원하면 완성된 `내-리캡.html`을 바로 첨부한다. 공식 템플릿에 검증 절차를 적용한 뒤, recap-data.json의 UTF-8 바이트를 표준 Base64로 인코딩한다. 공식 템플릿의 <script type="application/json" id="recap-data">null</script>에서 null만 base64:와 인코딩한 한 줄로 바꾸고 나머지 HTML은 그대로 둔다. 사용자가 HTML을 열면 바로 리캡을 볼 수 있다.
+  2. 카드에 민감한 내용이 있어 본인용 링크에도 담기 어렵거나, 링크가 너무 길거나, 사용자가 오프라인 HTML을 원하면 완성된 `내-리캡.html`을 바로 첨부한다. 공식 템플릿에 검증 절차를 적용한 뒤, recap-data.json의 UTF-8 바이트를 표준 Base64로 인코딩한다. 공식 템플릿의 <script type="application/json" id="recap-data">null</script>에서 null만 base64:와 인코딩한 한 줄로 바꾸고 나머지 HTML은 그대로 둔다. 완성 HTML은 실제 브라우저로 열거나, [웹에서 리캡 파일 열기](https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html)에서 그대로 선택할 수 있다. HTML을 채팅에서 소스 파일로만 표시하는 링크는 결과 링크로 쓰지 않는다.
   3. 링크와 완성된 HTML을 모두 제공할 수 없을 때만 recap-data.json을 첨부하고 [리캡 파일 열기](https://ai-conversation-recap.ganggangstone.workers.dev/offline-recap.html)를 안내한다. 파일도 만들 수 없으면 유효한 JSON 코드 블록을 한 번만 쓰고 같은 주소에서 ‘파일 대신 리캡 데이터 붙여 넣기’를 안내한다. 사용자가 원본 대화를 웹에 올리거나 다시 붙여 넣을 필요는 없다.
 - recap-data.json은 로컬 리캡용 데이터다. 공개용 share-selection.json과 별개이며 이 파일을 그대로 전송하지 않는다. 공개 API에는 기존 version 1 형식을 계속 사용한다. 로컬 카드 이름을 옮길 때는 cover, shift→timeline, rank→patterns, moment→process, measure, closing 순으로 맞춘다. 사용자가 승인한 제목과 본문만 옮긴다. 집계에 쓰인 날짜나 대화 번호 목록은 공유 카드에 넣지 않는다.
 - theme은 garden, twilight, marigold, tide, berry, ink, persimmon, clay, slate, lime 중 사용자의 기록과 무관하게 하나를 고르고 저장한다. 다시 열 때도 같은 값을 쓴다.
